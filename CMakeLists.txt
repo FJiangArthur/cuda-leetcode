@@ -26,11 +26,10 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 # Create include directory structure
 file(MAKE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-# Copy required header files to include directory
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cudaMath.h ${CMAKE_CURRENT_SOURCE_DIR}/include/cudaMath.h COPYONLY)
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cudaVector.h ${CMAKE_CURRENT_SOURCE_DIR}/include/cudaVector.h COPYONLY)
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/cudaUtility.h ${CMAKE_CURRENT_SOURCE_DIR}/include/cudaUtility.h COPYONLY)
+# Include directory for headers
 
+
+# No need to copy headers as they are already in the include directory
 
 # Function to add a CUDA question
 function(add_cuda_question QUESTION_NAME QUESTION_DIR)

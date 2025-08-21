@@ -61,5 +61,6 @@ __global__ void sharedABMultiply(float *a, float *b, float *c, int N)
     int row = threadIdx.y + blockDim.y * blockIdx.y;
     int col = threadIdx.x + blockDim.x * blockIdx.x;
 
-    float
+    float sum = 0.0f;
+    
 }
