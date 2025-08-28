@@ -51,6 +51,8 @@ __global__ void coalescedMultiply(float *a, float *b, float *c, int N)
 /*
 Further Optimized Solution:
 Imporve the tile B reading by loading the Tile B matrix into the shared memory
+
+https://docs.nvidia.com/cuda/archive/11.6.2/cuda-c-best-practices-guide/index.html#shared-memory-in-matrix-multiplication-c-ab__using-shared-memory-improve-global-memory-load-efficiency-matrix-multiplication
 */
 
 __global__ void sharedABMultiply(float *a, float *b, float *c, int N)
@@ -62,5 +64,16 @@ __global__ void sharedABMultiply(float *a, float *b, float *c, int N)
     int col = threadIdx.x + blockDim.x * blockIdx.x;
 
     float sum = 0.0f;
-    
+
+    //
+    aTile[threadIdx.y][threadIdx.x] = a[row * TILE_DIM + threadIdx.x];
+    bTile[threadIdx.y][threadIdx.x] = b[threadIdx.y * N + col];
+    __syncthreads();
+
+    for (int i{0}; i < TILE_DIM; i++)
+    {
+        sum += aTile[threadIdx.y][i] * bTile[i][threadIdx.x];
+    }
+
+    c[row * N + col] = sum;
 }
